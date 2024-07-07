@@ -1,6 +1,6 @@
 ## list.json
 
-웹 어플리케이션을 기준으로 `prompts/list.json`에서 프롬프트 목록을 가져옵니다.
+AI Front는 앱이 시작되면 `prompts/list.json`에서 프롬프트 목록을 가져옵니다.
 
 list.json의 전체 구조를 타입스크립트 interface로 나타내면 아래와 같습니다.
 
@@ -8,7 +8,7 @@ list.json의 전체 구조를 타입스크립트 interface로 나타내면 아�
 // 최상위 구조
 interface Root {
     prompts:Prompt[];
-    vars:VarRef;
+    selectref:VarRef;
 }
 
 interface Prompt {
@@ -36,15 +36,14 @@ interface VarRef {
 }
 ```
 
-각 구조에 대한 설명은 아래를 참조하세요.
-
 *interace 문법의 간단한 설명*
-- `name : type` 은 `name` 이름의 필드에 `type` 구조가 옵니다
+- `name : type` 은 `name` 이름의 필드에 `type` 구조의 값이 들어간다는 의미입니다.
     - ex. `var : VarRef`는 var 필드에 `VarRef` 구조가 작성되므로, 해당 필드를 작성하기 위해 `VarRef`의 구조를 확인해야 합니다.
 - `name : type[]` 은 `name` 라는 필드에 `type` 구조가 배열로 작성되는 것을 의미합니다.
 - `[key:string] : type` : 필드명이 문자열이며 필드의 값으로 `type` 구조가 오는 것을 의미합니다.
 - 필드명 뒤에 `?`가 붙은 것은 필수가 아닌 필드를 의미합니다.
 
+각 구조에 대한 설명은 아래를 참조하세요.
 
 ### 최상위 구조
 
@@ -53,11 +52,11 @@ interface VarRef {
 ```ts
 interface Root {
     prompts:Prompt[];
-    vars:VarRef;
+    selectref:VarRef;
 }
 ```
 
-- 최상위 객체에는 두 개의 필드 [prompts](#Prompts-구조), [vars (VarRef)](#VarRef-구조)가 존재합니다.
+- 최상위 객체에는 두 개의 필드 [prompts](#Prompts-구조), [selectref](#SelectRef-구조)가 존재합니다.
 
 ### Prompts 구조
 
@@ -67,12 +66,12 @@ interface Prompt {
     key : string;
     value? : string;
     list? : Prompt[];
-    vars : { [key:string]:string|Var };
+    vars? : { [key:string]:string|Var };
 }
 ```
 
 - name : 사용자에게 노출되는 이름
-- key : 고유 식별자
+- key : 프롬프트 고유 식별자
 - value : 프롬프트의 파일명을 의미하며 *prompts/`value`* 경로에서 파일을 찾습니다. 하위 프롬프트가 존재한다면 생략합니다.
 - list : 하위 프롬프트 목록을 생성합니다. 하위 프롬프트가 존재하지 않는다면 생략합니다.
     - 배열에 들어가는 요소는 하위 프롬프트의 정보를 나타내는 객체입니다.
@@ -90,7 +89,7 @@ interface Var {
     display_name? : string;
     default_value? : string;
     options? : { name:string, value:string }[];
-    select_ref? : string;
+    selectref? : string;
 }
 ```
 
@@ -106,14 +105,14 @@ interface Var {
 - options [type=select] : 드롭다운 아이템 리스트
     - name : 드롭다운 메뉴에서 사용자에게 노출되는 이름입니다.
     - value : 실제로 변수에 저장될 값입니다.
-- select_ref [type=select] : 참조할 VarRef의 키를 적습니다. options를 비워두지 않았다면 이 필드는 무시됩니다.
+- selectref [type=select] : 참조할 VarRef의 키를 적습니다. options를 비워두지 않았다면 이 필드는 무시됩니다.
 
-하위 호환성으로 `Var` 구조의 자리에 문자열를 적으면 다음과 같이 해석됩니다 : `{ name:"문자열", type:"select", select_ref:"문자열" }`
+하위 호환성으로 `Var` 구조의 자리에 문자열를 적으면 다음과 같이 해석됩니다 : `{ name:"문자열", type:"select", selectref:"문자열" }`
 
-### VarsRef 구조
+### SelectRef 구조
 
 ```ts
-interface VarRef {
+interface SelectRef {
     [key:string] : {
         name:string,
         value:string
@@ -150,7 +149,7 @@ select_ref를 통한 드롭다운 아이템 목록의 공유를 위해 사용됩
                             "name" : "lang",
                             "display_name" : "언어",
                             "type" : "select",
-                            "select_ref" : "lang"
+                            "selectref" : "lang"
                         },
                         {
                             "name" : "prefill",
@@ -168,7 +167,7 @@ select_ref를 통한 드롭다운 아이템 목록의 공유를 위해 사용됩
             ]
         }
     ],
-    "vars" : {
+    "selectref" : {
         "lang" : [
             { "name" : "한국어", "value" : "korean" },
             { "name" : "영어", "value" : "english" }
