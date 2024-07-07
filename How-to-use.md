@@ -1,5 +1,3 @@
-# How to use
-
 [release](https://github.com/hve4638/ai-front/releases)에서 최신 릴리즈를 가져올 수 있습니다.
 
 - `ai-front_(version)_web.zip` : 웹 애플리케이션 파일
