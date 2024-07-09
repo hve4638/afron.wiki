@@ -8,7 +8,7 @@
 
 - `{{::role 역할}}`
 
-들어갈 수 있는 값: system, model, user
+들어갈 수 있는 값: system, bot, user
 
 ### 조건문
 
