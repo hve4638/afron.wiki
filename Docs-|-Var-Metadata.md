@@ -47,8 +47,8 @@
 | 필드명 | 타입 | 설명 |
 |--|--|--|
 | show_in_header | boolean | *optional* 상단 표시 여부, 기본값 false |
-| options | array [[SelectItem](/ai-front/wiki/Docs-%7C-Prompt-Metadata#SelectItems)] | *optional* 드롭다운 옵션 목록 |
-| select_ref | string | *optional* 참조할 [Selects](/ai-front/wiki/Docs-%7C-Prompt-Metadata#Selects) 의 *ref_name* |
+| options | array [[SelectItem]] | *optional* 드롭다운 옵션 목록 |
+| select_ref | string | *optional* 참조할 [Selects] 의 *ref_name* |
 
 *select_ref*는 [PromptMetadataRoot] 또는 [PromptMetadata]의 *selects* 필드에 정의된 드롭다운 옵션을 가져온다.
 
@@ -64,15 +64,15 @@
 
 | 필드명 | 타입 | 설명 |
 |--|--|--|
-| fields | array [[VarMetadata][VarMetadata]] | 구조체 내의 변수 목록 |
+| fields | array [[VarMetadata]] | 구조체 내의 변수 목록 |
 
-*fields* 배열에 들어가는 VarMetadata 원소는 *type*을 "struct"나 "array"로 지정할 수 없다.
+*fields* 배열에 들어가는 [VarMetadata] 원소는 *type*을 "struct"나 "array"로 지정할 수 없다.
 
 ### array
 
 ```js
 {
-    "element": ArrayElementMetadata;
+    "element": ElementMetadata;
 }
 ```
 
@@ -80,7 +80,7 @@
 |--|--|--|
 | element | *ElementMetadata* | 배열 원소 타입 지정 |
 
-*ElementMetadata* 타입은 [VarMetadata](#VarMetadata)와 유사하나 *name, display_name, show_in_header* 필드가 없다. 또, *type*을 "array"로 지정할 수 없다.
+*ElementMetadata* 타입은 [VarMetadata]와 유사하나 *name, display_name, show_in_header* 필드가 없다. 또, *type*을 "array"로 지정할 수 없다.
 
 ### text, text-multiline, number, boolean
 
@@ -88,6 +88,7 @@
 
 [VarMetadata]: #VarMetadata
 
+[Selects]: /hve4638/ai-front/wiki/Docs-%7C-Prompt-Metadata#Selects
 [SelectItem]: /hve4638/ai-front/wiki/Docs-%7C-Prompt-Metadata#SelectItem
-[PromptMetadataRoot]: /hve4638/ai-front/wiki/Docs-%7C-Prompt-Metadata#promptmetadataroot
-[PromptMetadata]: /hve4638/ai-front/wiki/Docs-%7C-Prompt-Metadata#promptmetadata
+[PromptMetadataRoot]: /hve4638/ai-front/wiki/Docs-%7C-Prompt-Metadata#PromptMetadataRoot
+[PromptMetadata]: /hve4638/ai-front/wiki/Docs-%7C-Prompt-Metadata#PromptMetadata

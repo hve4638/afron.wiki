@@ -58,8 +58,8 @@ prompts는 **프롬프트 메타데이터**가 저장된 배열입니다. 배열
 
 - name : 변수명
 - type : 변수의 타입
-- display_name *[optional]* : 변수 편집 창에서 사용자에게 보여지는 변수의 이름으로, 지정하지 않을 경우 name이 그대로 사용됩니다
-- default_value *[optional]* : 변수의 기본 값을 지정합니다.
+- display_name *\[optional\]* : 변수 편집 창에서 사용자에게 보여지는 변수의 이름으로, 지정하지 않을 경우 name이 그대로 사용됩니다
+- default_value *\[optional\]* : 변수의 기본 값을 지정합니다.
 
 ## 프롬프트 메타데이터 리스트
 
