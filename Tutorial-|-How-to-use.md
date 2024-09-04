@@ -7,7 +7,7 @@
 
 웹 어플리케이션 파일은 정적 호스팅을 통해 실행 할 수 있습니다.
 
-로컬에서 사용하는 쉬운 방법중 하나는 python을 이용한 호스팅입니다.
+로컬에서 사용하는 쉬운 방법중 하나는 python을 통한 호스팅입니다.
 
 1. [python](https://www.python.org) 설치
 2. [release](https://github.com/hve4638/ai-front/releases)에서 최신 빌드를 다운로드
