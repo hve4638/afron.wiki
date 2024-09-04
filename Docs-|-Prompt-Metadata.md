@@ -26,9 +26,9 @@ list.json
 
 
 prompts 배열에 들어갈 수 있는 원소는 다음과 같다
-- [PromptMetadata]()
-- [PromptMetadataList]()
-- [ImportPromptMetadata]()
+- [PromptMetadata](#PromptMetadata)
+- [PromptMetadataList](#PromptMetadataList)
+- [ImportPromptMetadata](#ImportPromptMetadata)
 
 ## PromptMetadata
 
