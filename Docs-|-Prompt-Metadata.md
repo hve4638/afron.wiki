@@ -37,7 +37,7 @@ prompts 배열에 들어갈 수 있는 원소는 다음과 같다
     "key" : string,
     "name" : string,
     "path" : string,
-    "vars" : VarMetadata, // optional
+    "vars" : array, // optional
     "selects" : Selects // optional
 }
 ```
@@ -47,10 +47,10 @@ prompts 배열에 들어갈 수 있는 원소는 다음과 같다
 | key  | string | 각 PromptMetadata의 고유한 값 |
 | name | string | 외부에 노출되는 프롬프트명 |
 | path | string | 프롬프트 템플릿 파일 경로 |
-| vars | [VarMetadata](#VarMetadata)[] | *optional* 변수 목록 |
+| vars | array [[VarMetadata](/hve4638/ai-front/wiki/Docs-%7C-Var-Metadata#VarMetadata)] | *optional* 변수 목록 |
 | selects | [Selects](#Selects) | *optional* "select" 변수 참조 대상 |
 
-`path의` 경로 규칙은 다음과 같다
+`path`의 경로 규칙은 다음과 같다
 - 경로는 상대 경로만 지정 가능하며 상위 디렉토리의 파일은 접근할 수 없다
 - `list.json`에 직접 작성된 경우에 기준 경로는 `list.json`이 존재하는 디렉토리에서 파일을 찾는다
 - 모듈 내에 작성된 경우에는 해당 모듈의 디렉토리에서 파일을 찾는다

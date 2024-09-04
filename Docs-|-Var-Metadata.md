@@ -20,7 +20,7 @@
 | display_name | string | *optional* 사용자에게 보이는 변수명, 미지정 시 name과 동일 |
 | default_value | any | 변수의 기본값 지정 |
 | select_ref | string | 참조할 Selects 이름 |
-| options | array |  |
+| options | array [[SelectItem](/ai-front/wiki/Docs-%7C-Prompt-Metadata#SelectItem)] |  |
 | element | [ArrayElementMetadata]() | 배열 원소 타입 지정 |
 
 ## 변수 타입
@@ -50,10 +50,10 @@
 | 필드명 | 타입 | 설명 |
 |--|--|--|
 | show_in_header | boolean | *optional* 상단 표시 여부, 기본값 false |
-| options | array [[SelectItem](./docs-promptmetadata.md#SelectItems)] | *optional* 드롭다운 옵션 목록 |
-| select_ref | string | *optional* 참조할 [Selects](./docs-promptmetadata.md#Selects) 의 *ref_name* |
+| options | array [[SelectItem](/ai-front/wiki/Docs-%7C-Prompt-Metadata#SelectItems)] | *optional* 드롭다운 옵션 목록 |
+| select_ref | string | *optional* 참조할 [Selects](/ai-front/wiki/Docs-%7C-Prompt-Metadata#Selects) 의 *ref_name* |
 
-*select_ref*는 [PromptMetadataRoot](./docs-promptmetadata.md#promptmetadataroot) 또는 [PromptMetadata](./docs-promptmetadata.md#PromptMetadata)의 *selects* 필드에 정의된 드롭다운 옵션을 가져온다.
+*select_ref*는 [PromptMetadataRoot](/ai-front/wiki/Docs-%7C-Prompt-Metadata#promptmetadataroot) 또는 [PromptMetadata](/ai-front/wiki/Docs-%7C-Prompt-Metadata#PromptMetadata)의 *selects* 필드에 정의된 드롭다운 옵션을 가져온다.
 
 *select_ref*와 *options*는 둘 다 없거나 둘 다 존재할 수 없으며 하나만 존재해야 한다. 
 
@@ -67,7 +67,7 @@
 
 | 필드명 | 타입 | 설명 |
 |--|--|--|
-| fields | array [[VarMetadata]()] | 구조체 내의 변수 목록 |
+| fields | array [[VarMetadata][VarMetadata]] | 구조체 내의 변수 목록 |
 
 *fields* 배열에 들어가는 VarMetadata 원소는 *type*을 "struct"나 "array"로 지정할 수 없다.
 
@@ -88,3 +88,7 @@
 ### text, text-multiline, number, boolean
 
 추가 필드를 가지지 않는다.
+
+
+[SelectItem]: /ai-front/wiki/Docs-%7C-Prompt-Metadata#SelectItem
+[VarMetadata]: #VarMetadata
